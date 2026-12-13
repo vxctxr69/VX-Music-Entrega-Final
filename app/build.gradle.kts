@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.glide)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     ksp(libs.androidx.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -1,3 +1,4 @@
+
 package com.example.vxmusic
 
 import android.content.Intent
@@ -10,12 +11,13 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.auth.FirebaseAuthException
-import com.google.firebase.FirebaseNetworkException
+import androidx.lifecycle.ViewModelProvider
+import com.example.vxmusic.repositorio.AuthRepository
+import com.example.vxmusic.viewmodel.AuthViewModel
+import com.example.vxmusic.viewmodel.AuthViewModelFactory
 
 class RegistroActivity : AppCompatActivity() {
+
     private lateinit var etNombre: EditText
     private lateinit var etCorreo: EditText
     private lateinit var etContrasena: EditText
@@ -23,20 +25,19 @@ class RegistroActivity : AppCompatActivity() {
     private lateinit var btnRegistrarse: Button
     private lateinit var progressBarRegistro: ProgressBar
 
-    private lateinit var auth: FirebaseAuth
-
-    private lateinit var db: FirebaseFirestore
+    private lateinit var viewModel: AuthViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_registro)
-        auth = FirebaseAuth.getInstance()
-        db = FirebaseFirestore.getInstance()
+
+        val factory = AuthViewModelFactory(AuthRepository())
+        viewModel = ViewModelProvider(this, factory)[AuthViewModel::class.java]
+
         etNombre = findViewById(R.id.etNombre)
         etCorreo = findViewById(R.id.etCorreo)
         etContrasena = findViewById(R.id.etContrasena)
         etRepetirContrasena = findViewById(R.id.etRepetirContrasena)
-
         btnRegistrarse = findViewById(R.id.btnRegistrarse)
         progressBarRegistro = findViewById(R.id.progressBarRegistro)
 
@@ -60,8 +61,8 @@ class RegistroActivity : AppCompatActivity() {
         val repetirContrasena = etRepetirContrasena.text.toString()
 
         if (nombre.isEmpty() || correo.isEmpty() ||
-            contrasena.isEmpty() || repetirContrasena.isEmpty()) {
-
+            contrasena.isEmpty() || repetirContrasena.isEmpty()
+        ) {
             Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
             return
         }
@@ -84,80 +85,22 @@ class RegistroActivity : AppCompatActivity() {
         progressBarRegistro.visibility = View.VISIBLE
         btnRegistrarse.isEnabled = false
 
-        auth.createUserWithEmailAndPassword(correo, contrasena)
-            .addOnCompleteListener(this) { tarea ->
+        viewModel.registrarUsuario(nombre, correo, contrasena) { correcto, mensaje ->
 
-                if (tarea.isSuccessful) {
-                    val uid = auth.currentUser!!.uid
+            progressBarRegistro.visibility = View.GONE
+            btnRegistrarse.isEnabled = true
 
-                    val datosUsuario = hashMapOf(
-                        "nombre" to nombre,
-                        "correo" to correo,
-                        "fechaRegistro" to com.google.firebase.Timestamp.now()
-                    )
+            if (correcto) {
+                Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show()
 
-                    db.collection("usuarios")
-                        .document(uid)
-                        .set(datosUsuario)
-                        .addOnSuccessListener {
+                val intent = Intent(this, MainActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
 
-                            progressBarRegistro.visibility = View.GONE
-                            btnRegistrarse.isEnabled = true
-
-                            Toast.makeText(
-                                this,
-                                "Registro completado correctamente",
-                                Toast.LENGTH_SHORT
-                            ).show()
-
-                            val intent = Intent(this, MainActivity::class.java)
-                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            startActivity(intent)
-                        }
-                        .addOnFailureListener {
-
-                            progressBarRegistro.visibility = View.GONE
-                            btnRegistrarse.isEnabled = true
-
-                            Toast.makeText(
-                                this,
-                                "La cuenta se creó, pero no se pudo guardar el perfil",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-
-                } else {
-                    progressBarRegistro.visibility = View.GONE
-                    btnRegistrarse.isEnabled = true
-
-                    val mensaje = when (val error = tarea.exception) {
-
-                        is FirebaseNetworkException ->
-                            "No hay conexión a Internet. Comprueba tu conexión"
-
-                        is FirebaseAuthException -> when (error.errorCode) {
-                            "ERROR_EMAIL_ALREADY_IN_USE" ->
-                                "Este correo ya tiene una cuenta"
-
-                            "ERROR_WEAK_PASSWORD" ->
-                                "La contraseña es demasiado débil"
-
-                            "ERROR_INVALID_EMAIL" ->
-                                "El correo electrónico no es válido"
-
-                            "ERROR_TOO_MANY_REQUESTS" ->
-                                "Demasiados intentos. Prueba más tarde"
-
-                            else ->
-                                "No se pudo crear la cuenta. Inténtalo de nuevo"
-                        }
-
-                        else ->
-                            "Ha ocurrido un error inesperado"
-                    }
-
-                    Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
-                }
+            } else {
+                Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
             }
+        }
     }
 }

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">VX Music</string>
+    <string name="mensaje_con_hora">%1$s\n%2$s</string>
 </resources>

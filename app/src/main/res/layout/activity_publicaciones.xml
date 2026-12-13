@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121018"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="VX COMMUNITY"
+            android:textColor="#B388FF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+        <EditText
+            android:id="@+id/editPublicacion"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:hint="¿Qué estás escuchando o qué quieres compartir?"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:backgroundTint="#B388FF"
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:padding="12dp"/>
+
+        <Button
+            android:id="@+id/btnSeleccionarImagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SELECCIONAR IMAGEN"
+            android:textColor="#121018"
+            android:backgroundTint="#B388FF"
+            android:layout_marginTop="12dp"/>
+
+        <ImageView
+            android:id="@+id/imgVistaPrevia"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="12dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="Vista previa de la imagen"/>
+
+        <Button
+            android:id="@+id/btnQuitarImagen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="QUITAR IMAGEN"
+            android:backgroundTint="#30243F"
+            android:textColor="#FFFFFF"
+            android:visibility="gone"/>
+
+        <Button
+            android:id="@+id/btnPublicar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PUBLICAR"
+            android:textStyle="bold"
+            android:textColor="#121018"
+            android:backgroundTint="#B388FF"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="28dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PUBLICACIONES RECIENTES"
+            android:textColor="#B388FF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"/>
+
+        <LinearLayout
+            android:id="@+id/contenedorPublicaciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <Button
+            android:id="@+id/btnVolverPublicaciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="VOLVER"
+            android:textColor="#B388FF"
+            android:backgroundTint="#30243F"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>

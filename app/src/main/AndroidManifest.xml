@@ -52,6 +52,22 @@
 
         </activity>
 
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UsuariosActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PublicacionesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

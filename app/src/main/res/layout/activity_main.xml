@@ -118,6 +118,39 @@
         android:layout_marginTop="12dp" />
 
     <Button
+        android:id="@+id/btnMiPerfil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="MI PERFIL"
+        android:textStyle="bold"
+        android:textColor="#121018"
+        android:backgroundTint="#B388FF"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnComunidad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="COMUNIDAD"
+        android:textStyle="bold"
+        android:textColor="#B388FF"
+        android:backgroundTint="#30243F"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnPublicaciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="PUBLICACIONES"
+        android:textStyle="bold"
+        android:textColor="#121018"
+        android:backgroundTint="#B388FF"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <Button
         android:id="@+id/btnCerrarSesion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
